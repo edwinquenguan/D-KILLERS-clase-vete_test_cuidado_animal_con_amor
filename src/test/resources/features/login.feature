@@ -1,16 +1,13 @@
 # language: es
-# author: Rigoberto Vargas
-
 Característica: Inicio de sesión
-  Como usuario registrado
-  quiero iniciar sesión en la aplicación
-  para poder acceder a mi cuenta
+  Como personal de la clínica veterinaria
+  quiero iniciar sesión en el sistema
+  para acceder al panel de administración
 
   @autenticacion
-  Escenario: Verificar autenticación exitosa en Traclinker
+  Escenario: Verificar autenticación exitosa
     Dado que el usuario está en la página de inicio de sesión
     Cuando el usuario ingresa credenciales válidas
-      | usuario             | clave        |
-      | prueba1@gmail.com | 12345 |
-    Entonces el usuario debería estar en la pagina de bienvenida
-
+      | email                   | password |
+      | admin@cuidadoanimal.com | admin123 |
+    Entonces el usuario debería estar en la página de mascotas
