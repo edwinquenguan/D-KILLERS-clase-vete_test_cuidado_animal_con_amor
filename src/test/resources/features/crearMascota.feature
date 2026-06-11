@@ -6,6 +6,10 @@ Característica: Crear mascota
 
   Antecedentes:
     Dado que el usuario está autenticado en el sistema
+    Y que el usuario está en la página de propietarios
+    Y existe un propietario registrado para la mascota
+      | nombre | primerApellido |
+      | Juan   | Alvarez        |
 
   @crearMascota
   Escenario: Registrar mascota exitosamente

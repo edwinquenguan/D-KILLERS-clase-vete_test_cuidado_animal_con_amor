@@ -1,9 +1,10 @@
 package co.com.vet.questions;
 
-import co.com.vet.userinterfaces.PaginaDuenos;
 import net.serenitybdd.core.steps.Instrumented;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Question;
+import net.serenitybdd.screenplay.targets.Target;
+import org.openqa.selenium.By;
 
 public class ValidacionDeshabilitacion implements Question<Boolean> {
 
@@ -19,7 +20,16 @@ public class ValidacionDeshabilitacion implements Question<Boolean> {
 
     @Override
     public Boolean answeredBy(Actor actor) {
-        String texto = PaginaDuenos.TABLA_DUENOS.resolveFor(actor).getText();
-        return texto.contains(nombre);
+        Target badgeActivo = Target.the("badge Activo del propietario " + nombre)
+            .located(By.xpath(
+                "//tbody[@data-testid='lista-duenos']" +
+                "//tr[td[contains(normalize-space(.), '" + nombre + "')]]" +
+                "//span[normalize-space(.)='Activo']"
+            ));
+        try {
+            return badgeActivo.resolveFor(actor).isCurrentlyVisible();
+        } catch (Exception e) {
+            return false;
+        }
     }
 }

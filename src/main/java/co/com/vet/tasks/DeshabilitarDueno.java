@@ -24,9 +24,14 @@ public class DeshabilitarDueno implements Task {
         Target btnDeshabilitar = Target.the("botón deshabilitar de " + nombreCompleto)
                 .located(By.xpath(
                     "(//tbody[@data-testid='lista-duenos']" +
-                    "//tr[td[contains(normalize-space(.),'"+nombreCompleto+"')]]" +
+                    "//tr[td[contains(normalize-space(.), '" + nombreCompleto + "')]]" +
                     "//button[contains(@class,'btn-danger')])[1]"
                 ));
-        actor.attemptsTo(Click.on(btnDeshabilitar));
+        Target btnConfirmar = Target.the("botón confirmar diálogo")
+                .located(By.xpath("//button[normalize-space(.)='Confirmar']"));
+        actor.attemptsTo(
+            Click.on(btnDeshabilitar),
+            Click.on(btnConfirmar)
+        );
     }
 }

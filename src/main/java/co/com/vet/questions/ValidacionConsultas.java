@@ -14,6 +14,6 @@ public class ValidacionConsultas implements Question<Boolean> {
     @Override
     public Boolean answeredBy(Actor actor) {
         String url = BrowseTheWeb.as(actor).getDriver().getCurrentUrl();
-        return url.contains("/consultas");
+        return url.contains("/citas");
     }
 }

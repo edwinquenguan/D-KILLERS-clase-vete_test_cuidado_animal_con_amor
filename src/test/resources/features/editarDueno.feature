@@ -11,6 +11,6 @@ Característica: Editar propietario
   Escenario: Editar datos del primer propietario de la lista
     Dado que el usuario está en la página de propietarios
     Cuando edita el primer propietario de la lista con nuevos datos
-      | nombre | primerApellido |
-      | Juan   | Pérez          |
+      | nombre    | primerApellido |
+      | Rigoberto | Vargas         |
     Entonces el propietario editado debería aparecer en la lista
