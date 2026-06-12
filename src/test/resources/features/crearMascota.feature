@@ -16,5 +16,5 @@ Característica: Crear mascota
     Dado que el usuario está en la página de mascotas
     Cuando registra una nueva mascota con datos válidos
       | nombre     | propietario | especie | raza               |
-      | TestPeque  | Juan Pérez  | Perro   | Labrador Retriever |
+      | TestPeque  | Juan Alvarez  | Perro   | Labrador Retriever |
     Entonces la mascota debería aparecer en la lista

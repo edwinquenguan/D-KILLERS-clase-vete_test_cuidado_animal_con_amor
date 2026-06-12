@@ -16,6 +16,6 @@ Característica: Deshabilitar mascota
     Dado que el usuario está en la página de mascotas
     Y existe una mascota para deshabilitar
       | nombre      | propietario | especie | raza               |
-      | MascDeshab  | Juan Pérez  | Perro   | Labrador Retriever |
+      | MascDeshab  | Juan Alvarez  | Perro   | Labrador Retriever |
     Cuando el usuario deshabilita la mascota recién creada
     Entonces la mascota debería aparecer como inactiva en la lista
